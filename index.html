@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wide Sargasso Sea — A Document for Thomas Moodie</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&family=Special+Elite&display=swap');
+
+:root {
+  --ink: #14110D;
+  --page: #ECE2CD;
+  --paper: #F2E9D5;
+  --cream: #F6EFDF;
+  --pencil: #A6332B;
+  --pencil-soft: #C24A40;
+  --sepia: #6E5132;
+  --moss: #4F5B3E;
+  --ash: #8B7E66;
+  --ghost: #BBAE91;
+  --rule: rgba(166,51,43,0.28);
+  --hair: rgba(20,17,13,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background-color: var(--ink);
+  color: var(--page);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.78;
+  overflow-x: hidden;
+}
+
+/* Faint paper grain over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+}
+
+/* Top hairline — the script supervisor's pencil mark */
+.script-mark {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pencil) 28%, var(--pencil-soft) 50%, var(--pencil) 72%, transparent);
+  z-index: 100;
+  opacity: 0.55;
+}
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 92px 46px 140px;
+  position: relative;
+}
+
+/* The lined-script vertical rules — subtle, evocative of a script supervisor's lined script */
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 30px;
+  width: 1px;
+  background: var(--rule);
+  opacity: 0.5;
+}
+
+/* MASTHEAD */
+.masthead {
+  border-top: 1px solid var(--pencil);
+  padding-top: 50px;
+  margin-bottom: 70px;
+  animation: rise 1.2s ease both;
+}
+
+.stamp {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 30px;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.stamp .dot { color: var(--ash); }
+
+.doc-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+
+.doc-title em { font-style: italic; color: var(--ghost); }
+
+.doc-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 26px;
+  line-height: 1.9;
+}
+
+.doc-meta .pencil { color: var(--pencil-soft); }
+
+.rule-short {
+  width: 44px;
+  height: 1px;
+  background: var(--pencil);
+  margin: 32px 0;
+}
+
+/* INTRO LETTER */
+.letter {
+  margin-bottom: 60px;
+  animation: rise 1.1s 0.15s ease both;
+}
+
+.to-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 24px;
+}
+
+.letter p {
+  font-size: 1.16rem;
+  line-height: 1.92;
+  color: var(--ghost);
+  max-width: 680px;
+}
+
+.letter p + p { margin-top: 1em; }
+.letter strong { font-weight: 600; color: var(--cream); font-style: italic; }
+
+/* THE PREMISE BOX — the central line */
+.premise {
+  border-left: 3px solid var(--pencil);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 32px 36px;
+  margin: 0 0 64px;
+  background: rgba(166,51,43,0.04);
+  animation: rise 1.1s 0.25s ease both;
+}
+
+.premise .box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 18px;
+}
+
+.premise .central-line {
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: var(--cream);
+  font-style: italic;
+  font-weight: 500;
+  max-width: 600px;
+  margin-bottom: 18px;
+}
+
+.premise p {
+  font-size: 1.05rem;
+  line-height: 1.88;
+  color: var(--ghost);
+  max-width: 660px;
+}
+
+.premise p + p { margin-top: 0.9em; }
+
+/* PREP-DAY NOTE — the early note about the planned full-day session */
+.prep-note {
+  margin-bottom: 70px;
+  padding: 24px 30px;
+  border: 1px solid rgba(78,89,62,0.32);
+  border-left: 2px solid var(--moss);
+  background: rgba(79,91,62,0.04);
+  animation: rise 1.1s 0.27s ease both;
+}
+
+.prep-note .box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 14px;
+}
+
+.prep-note p {
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: var(--ghost);
+  max-width: 640px;
+}
+
+/* SECTIONS */
+.section {
+  margin-bottom: 76px;
+  animation: rise 1.1s 0.3s ease both;
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: var(--pencil);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.section h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--cream);
+  margin-bottom: 28px;
+  letter-spacing: -0.005em;
+}
+
+.section h2 em { color: var(--ghost); font-style: italic; }
+
+.section h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin: 36px 0 16px;
+  font-weight: 500;
+}
+
+.section p {
+  font-size: 1.05rem;
+  line-height: 1.88;
+  color: var(--ghost);
+  margin-bottom: 1em;
+  max-width: 690px;
+}
+
+.section p strong { color: var(--cream); font-weight: 600; }
+.section p em { color: var(--cream); font-style: italic; }
+
+.section ul {
+  list-style: none;
+  margin: 14px 0 22px;
+  padding: 0;
+  max-width: 670px;
+}
+
+.section ul li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 9px;
+  color: var(--ghost);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.section ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--pencil);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  top: 1px;
+}
+
+/* INLINE SCRIPT FOOTNOTE — typewriter excerpts from the page */
+.scriptline {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--ash);
+  background: rgba(20,17,13,0.35);
+  border-left: 2px solid var(--pencil);
+  padding: 16px 22px;
+  margin: 18px 0 22px;
+  max-width: 640px;
+  letter-spacing: 0.005em;
+}
+
+.scriptline .scene-tag {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 8px;
+  letter-spacing: 0.22em;
+}
+
+.scriptline em { color: var(--cream); font-style: italic; }
+
+/* PULL — the more emphatic in-body lines */
+.pull {
+  font-style: italic;
+  font-size: 1.16rem;
+  line-height: 1.65;
+  color: var(--cream);
+  border-left: 2px solid var(--pencil);
+  padding: 4px 0 4px 22px;
+  margin: 22px 0;
+  max-width: 640px;
+}
+
+/* THE THREE REGISTERS — typographic block */
+.registers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 24px 0 28px;
+  max-width: 700px;
+}
+
+.register {
+  border-top: 1px solid var(--rule);
+  padding: 18px 4px 4px;
+}
+
+.register-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 6px;
+}
+
+.register-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--cream);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.register p {
+  font-size: 1rem;
+  color: var(--ghost);
+  line-height: 1.78;
+  margin: 0;
+}
+
+.register-axiom {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--cream);
+  margin-top: 24px;
+  padding: 14px 22px;
+  border-left: 2px solid var(--pencil);
+  max-width: 600px;
+}
+
+/* QUESTION LIST — for the on-the-day section */
+.questions {
+  list-style: none;
+  margin: 18px 0 24px;
+  padding: 18px 24px;
+  border: 1px solid var(--rule);
+  background: rgba(166,51,43,0.03);
+  max-width: 660px;
+  counter-reset: q;
+}
+
+.questions li {
+  position: relative;
+  padding: 8px 0 8px 36px;
+  color: var(--ghost);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  border-bottom: 1px dashed var(--hair);
+  counter-increment: q;
+}
+
+.questions li:last-child { border-bottom: none; }
+
+.questions li::before {
+  content: counter(q, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--pencil);
+}
+
+/* SCENE LIST — key scenes table */
+.scenes {
+  margin: 22px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.scene-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 22px;
+  padding: 13px 4px;
+  border-bottom: 1px dashed var(--hair);
+  align-items: baseline;
+}
+
+.scene-row .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--pencil);
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.scene-row .desc {
+  font-size: 1.02rem;
+  color: var(--ghost);
+  line-height: 1.6;
+}
+
+.scene-row .desc em { color: var(--cream); font-style: italic; }
+
+/* ECHO LIST — paired echoes */
+.echoes {
+  list-style: none;
+  margin: 20px 0;
+  padding: 0;
+  max-width: 680px;
+}
+
+.echoes li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--hair);
+  color: var(--ghost);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.echoes li::before {
+  content: '◦  ';
+  color: var(--pencil);
+  font-style: normal;
+}
+
+/* CLOSING */
+.closing {
+  margin: 88px 0 36px;
+  padding: 36px 0 0;
+  border-top: 1px solid var(--pencil);
+  animation: rise 1.1s 0.4s ease both;
+}
+
+.closing p {
+  font-size: 1.08rem;
+  color: var(--ghost);
+  line-height: 1.88;
+  margin-bottom: 1em;
+  max-width: 680px;
+}
+
+.closing p strong { color: var(--cream); font-weight: 600; font-style: italic; }
+.closing p em { color: var(--cream); font-style: italic; }
+
+.signature {
+  margin-top: 56px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  line-height: 2;
+}
+
+.signature .name {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--cream);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* COMPANION DOC */
+.companion {
+  margin-top: 80px;
+  padding: 28px 30px;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--pencil);
+  background: rgba(166,51,43,0.04);
+  max-width: 720px;
+}
+
+.companion .box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 14px;
+}
+
+.companion p {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ghost);
+}
+
+.companion p + p { margin-top: 0.7em; }
+
+.companion a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pencil);
+  font-style: italic;
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.companion a:hover {
+  color: var(--pencil-soft);
+  border-color: var(--pencil-soft);
+}
+
+/* ANIMATION */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 90px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ash);
+  line-height: 2;
+}
+
+.footer .right { color: var(--pencil); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .page { padding: 70px 26px 110px; }
+  .page::before { left: 14px; }
+  .scene-row { grid-template-columns: 90px 1fr; gap: 14px; }
+  .premise, .prep-note, .companion { padding: 22px 22px; }
+  .questions { padding: 14px 18px; }
+}
+
+</style>
+</head>
+<body>
+<div class="script-mark"></div>
+
+<main class="page">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="stamp">
+    <span>BEDROCK / 04</span>
+    <span class="dot">•</span>
+    <span>Script Supervisor</span>
+    <span class="dot">•</span>
+    <span>For Your Hands Only</span>
+  </div>
+
+  <h1 class="doc-title">
+    Wide Sargasso Sea<br>
+    <em>A Document for Thomas Moodie</em>
+  </h1>
+
+  <div class="rule-short"></div>
+
+  <div class="doc-meta">
+    Written by <span class="pencil">→</span> Jenn Nkiru and Amy Baty<br>
+    Directed by <span class="pencil">→</span> Jenn Nkiru<br>
+    Date <span class="pencil">→</span> Wednesday 20th May 2026<br>
+    Shooting Draft <span class="pencil">→</span> Draft 3, dated 31.01.26<br>
+    Status <span class="pencil">→</span> Working Companion / Bedrock Orientation
+  </div>
+</header>
+
+<!-- INTRO LETTER -->
+<section class="letter">
+  <div class="to-line">To <span style="color:var(--cream);font-style:italic;font-family:'EB Garamond',serif;letter-spacing:0;text-transform:none;font-size:1rem;">Tom</span> &nbsp;/&nbsp; from Jenn</div>
+
+  <p>Tom, welcome. I am so glad you are with me on this.</p>
+
+  <p>This is a working orientation for the film we are making together. It is not a research brief. It is not a design document. It is not a theoretical essay. It is a letter to you about <em>Wide Sargasso Sea</em> and about the way I want us to work together while we make it. Read it as the ground beneath the conversation we are about to start.</p>
+
+  <p>You are coming onto my first feature. The film is formally intricate, dual in its perspective, achronological and anachronistic in its reach, grounded in its period and stretching well beyond it. I will be directing with precision, and also with openness. I know what I intend. I also know that inspiration will arrive on set through actors, light, weather, movement, sound, accident and spirit. When I push, alter, compress, extend, lose, repeat, invert, or discover something in the moment, I need you beside me as the person who knows the script so deeply that you can help me understand what that does to the structure.</p>
+
+  <p>That is the work. That is why I want you here.</p>
+</section>
+
+<!-- PREMISE BOX -->
+<section class="premise">
+  <div class="box-label">The Central Line</div>
+  <p class="central-line">Hold the structure so I can play inside it.</p>
+  <p>Your job is not to stop the play. Your job is to help me know what the play <em>costs</em>, what it <em>opens</em>, and what must be <em>protected</em>. Your precision is what makes my freedom possible. I need you to feel that, and to know that I trust it.</p>
+</section>
+
+<!-- PREP-DAY NOTE -->
+<section class="prep-note">
+  <div class="box-label">Before We Get to Set</div>
+  <p>During prep, I would like to plan a full day for the two of us. Just us, and the script. We will walk through it page by page, scene by scene, and make our shared map together. That day is when much of what is written below will come alive between us as conversation. Until then, live in the script. By the time we sit down, I would like you to know it as well as I do, and in some places better.</p>
+</section>
+
+<!-- 01 — CREATIVE QUARTET -->
+<section class="section">
+  <span class="section-num">§ 01</span>
+  <h2>The Creative Quartet</h2>
+
+  <p>You are part of the core group at the camera. Me, the cinematographer, you, and the AD. Side by side. I want you physically close to me, and creatively close. Not behind me. Beside me. Not after the take. <em>In</em> the take, where it matters.</p>
+
+  <p>You are one of the people closest to the act of making in real time. On a film like this, the script supervisor is often the only person other than the director holding the whole structure in their head while it happens. That is a position of weight and privilege. I am asking you to carry it with me.</p>
+</section>
+
+<!-- 02 — WORKING RHYTHM -->
+<section class="section">
+  <span class="section-num">§ 02</span>
+  <h2>Our Working Rhythm</h2>
+
+  <p>You at my elbow. Headphones if you want them. Lined script in your lap. Eyes on the page and on the monitor in equal measure. <strong>I want you to interrupt me in the moment when something matters.</strong> Do not save it for after the take if it can land before. The cost of an unspoken note that turns out to be the right one is far higher than the cost of a soft interruption. I would rather hear you early.</p>
+
+  <p>At the end of each shooting day, before either of us drifts toward the wrap, I would like fifteen minutes between us. Quiet. Just the two of us and your notes. We flag the echoes that landed, the ones that drifted, the risks we have stored for later scenes, the things we need to protect tomorrow. This is not a producer meeting. It is a director and her script supervisor reading the day together so the next morning arrives with cleaner air.</p>
+</section>
+
+<!-- 03 — WHAT MAKES THIS FILM SPECIFIC -->
+<section class="section">
+  <span class="section-num">§ 03</span>
+  <h2>What Makes This Film Specific</h2>
+
+  <p>A short list of architectures you will be holding at once.</p>
+
+  <ul>
+    <li><strong>Dual POV architecture.</strong> Rochester's perspective and Antoinette's perspective. The same world becomes a different world.</li>
+    <li><strong>Echoes, repetitions, inversions</strong> across the film. Scenes that answer scenes far from them.</li>
+    <li><strong>Flashbacks and imagined snapshots.</strong> Marked. Structural.</li>
+    <li><strong>Thermal sequences</strong> with their own visual logic.</li>
+    <li><strong>Archive intercuts. Fire and liberation sequences.</strong> Title cards.</li>
+    <li><strong>Voice and sound operating as structure</strong>, not decoration.</li>
+    <li><strong>The three registers</strong> running underneath every scene.</li>
+    <li><strong>The Caribbean and England as different bodily and cinematic worlds.</strong> The voice changes. The skin changes. The frame changes.</li>
+    <li><strong>A final act</strong> where realism becomes unstable but never arbitrary.</li>
+  </ul>
+
+  <p>This is a period piece. It is also achronological and anachronistic. Grounded historically, reaching across past, present, and future. Hold both at once.</p>
+</section>
+
+<!-- 04 — THE THREE REGISTERS -->
+<section class="section">
+  <span class="section-num">§ 04</span>
+  <h2>The Three Registers <em>— your operating framework</em></h2>
+
+  <p>This is the structural key I would like you to carry with you everywhere on this film. Every scene operates across three registers at once.</p>
+
+  <div class="registers">
+    <div class="register">
+      <div class="register-tag">01 / The Drum</div>
+      <div class="register-name">Material</div>
+      <p>What is literally happening on the page. Dialogue, action, continuity, props, bodies, blocking, locations, time of day, costume, objects. The visible film.</p>
+    </div>
+    <div class="register">
+      <div class="register-tag">02 / The Bass</div>
+      <div class="register-name">Spiritual</div>
+      <p>What is moving underneath the literal action. Obeah, possession, intuition, fear, atmosphere, energetic charge, madness as access, the unseen, the body knowing before the mind can explain.</p>
+    </div>
+    <div class="register">
+      <div class="register-tag">03 / The Vocal</div>
+      <div class="register-name">Ancestral</div>
+      <p>What the scene carries from the past, and what it is becoming for those who come after. The ancestral is not only behind us. It is also ahead. The drum is the first telephone.</p>
+    </div>
+  </div>
+
+  <div class="register-axiom">When I deviate from the page, I may be responding to the spiritual or the ancestral register of a scene, not because I have forgotten the material register. Hold the material with precision. Trust that the deeper logic of the film may call for movement beyond the literal page. If I depart, I have not lost the shape. I am following another line of the same shape.</div>
+</section>
+
+<!-- 05 — POSSESSION AND FREEDOM -->
+<section class="section">
+  <span class="section-num">§ 05</span>
+  <h2>Possession and Freedom</h2>
+
+  <p>The two poles of the film.</p>
+
+  <p>Rochester tries to possess Antoinette through law, name, gaze, body, story, and England. Empire possesses land, people, archives, language, and even Rochester himself. Freedom appears directly, but more often <em>sideways</em>. Antoinette in the land. Christophine's refusal. Tia and Antoinette mirroring each other. Water. Dub vibration. Rochester's twerk. The burn. The final flight.</p>
+
+  <p>Track when a scene is moving toward possession and when it is moving toward freedom. Track when freedom arrives directly, and when it arrives sideways. The sideways version is often the truer one.</p>
+
+  <div class="scriptline">
+    <span class="scene-tag">Scene 22 / mountain village</span>
+    <em>ROCHESTER:</em> Bertha, Bertha, Bertha…<br>
+    <em>ANTOINETTE:</em> Bertha is not my name!
+  </div>
+</section>
+
+<!-- 06 — THE MISSING AND COSMIC ARCHAEOLOGY -->
+<section class="section">
+  <span class="section-num">§ 06</span>
+  <h2>The Missing <em>and</em> Cosmic Archaeology</h2>
+
+  <p>Two ideas that sit together inside this film. Always with <em>and</em>, never one inside the other.</p>
+
+  <p><strong>The Missing</strong> is what has been erased, unregistered, unquantified, made impossible to fully recover. The unwritten part of the archive. The names not on the manifest. The mother tongue lost to the tongue that replaced it.</p>
+
+  <p><strong>Cosmic Archaeology</strong> is the practice of working with fragments from past, present, and future knowledge. Treating déjà vu as code-breaking. Connecting what remains into resonant pathways. It is my coined term for how this film thinks, feels, and assembles itself.</p>
+
+  <p>For you, the practical relevance is simple. Some scenes will carry absent information. Not everything is stated. Help me protect the film's intentional gaps. Help me know where clarity is still required. Tell the difference. There will be moments when you read a scene and feel something missing that I have <em>left</em> missing on purpose. Trust that. Then ask me, and I will tell you whether it is intended or whether it is a hole.</p>
+</section>
+
+<!-- 07 — A NOTE ON ZOMBIFICATION -->
+<section class="section">
+  <span class="section-num">§ 07</span>
+  <h2>A Note <em>on Zombification</em></h2>
+
+  <p>A research thread is coming into the film around Haitian <em>zombi</em> / <em>zonbi</em> states. Not the Hollywood figure. The Caribbean one. The living-dead. Social, psychic, and spiritual death as distinct from literal death. Antoinette says directly to Rochester, <em>"there are two deaths."</em> That single line places much of this story inside a threshold between life as it is named and life as it has been hollowed out. Annette is touched by it. Antoinette is touched by it. Even Rochester, in his own way.</p>
+
+  <p>This material is being folded into Darol's research document as part of a set of new tributaries — the zombi thread alongside Black archives, technopoetics, serpent cosmology, plant knowledge, and altered perception. I will share that link with you when those tributaries are in. For now, hold the word <em>threshold</em> close. Many scenes in this film are not on one side or the other.</p>
+</section>
+
+<!-- 08 — POV AND MIRRORED SCENES -->
+<section class="section">
+  <span class="section-num">§ 08</span>
+  <h2>POV and the Mirrored Scenes</h2>
+
+  <p>The film moves through Rochester's felt world and Antoinette's felt world. Track which world we are inside scene by scene. The same locations look different in each. Performance, frame, light, sound, costume, rhythm — even truth itself — all of these shift with the POV.</p>
+
+  <p>Be especially alert to echoes and reversals. The list is not exhaustive, but it is a starting map.</p>
+
+  <ul class="echoes">
+    <li>Rochester's fever opening, and his later breakdowns.</li>
+    <li>Antoinette watched in the carriage, and Antoinette watching others later.</li>
+    <li>Rochester disappearing underwater, and Antoinette's fear of disappearance.</li>
+    <li>The first Coulibri fire, and the final Thornfield fire.</li>
+    <li>The Miller's Daughter image, and Jane Eyre.</li>
+    <li>Antoinette's white dress, and her later attic nightgown.</li>
+    <li>The neckerchief transfer.</li>
+    <li>The Bertha naming.</li>
+    <li>Thermal disappearance after Daniel, and thermal disappearance at Thornfield.</li>
+    <li>Tia and Antoinette. Blood and tears.</li>
+    <li>Rochester's temporary freedom in nature, and his later sideways freedom in MASTER OF NONE.</li>
+  </ul>
+
+  <p>When we are shooting one half of an echo, hold the other half in your mind. If a beat shifts on the day, the echo shifts with it. Let me know.</p>
+
+  <div class="scriptline">
+    <span class="scene-tag">Scenes 4–6 / carriage to mountain village</span>
+    As ANTOINETTE walks back towards ROCHESTER, <em>she lets her white dress trail in the brown mud</em>. ROCHESTER watches, uncomfortable. He slips his hand under his collar and loosens his neck tie.<br><br>
+    ANTOINETTE steps a little closer, <em>unties the neckerchief and wraps it round her wrist</em>. They smile shyly at each other. The moment feels intimate — private.
+  </div>
+</section>
+
+<!-- 09 — WHAT TO HOLD FOR ME -->
+<section class="section">
+  <span class="section-num">§ 09</span>
+  <h2>What To Hold For Me</h2>
+
+  <p>Beyond the standard work, I would like you to track:</p>
+
+  <ul>
+    <li>Story logic</li>
+    <li>Emotional continuity</li>
+    <li>Scene-to-scene character state</li>
+    <li>POV continuity</li>
+    <li>What information has been revealed, and to whom</li>
+    <li>What the audience knows versus what the character knows</li>
+    <li>Which register is dominant in a scene</li>
+    <li>Whether a change here affects later scenes</li>
+    <li>Whether a gesture, line, object, or beat has an echo elsewhere</li>
+    <li>What can be lost safely</li>
+    <li>What cannot be lost without damaging the spine</li>
+    <li>What a departure might open up</li>
+  </ul>
+
+  <p>And crucially, this is the part I want most: <strong>do not stop at "that does not match."</strong> I want the fuller offer.</p>
+
+  <div class="pull">If we lose this, we lose this later.<br>If we change this, this opens.<br>That works emotionally, but we need a small bridge for the story.</div>
+
+  <p>This is the difference between a script supervisor who slows a director down and one who opens a director further up. I want the second kind. I know you are the second kind. That is why you are here.</p>
+</section>
+
+<!-- 10 — CONTINUITY BEYOND CONTINUITY -->
+<section class="section">
+  <span class="section-num">§ 10</span>
+  <h2>Continuity, Beyond Continuity</h2>
+
+  <p>Your continuity work on this film will exceed eyelines and screen direction. You will be tracking the body, the felt world, and the air around the body.</p>
+
+  <ul>
+    <li>Emotional temperature</li>
+    <li>Body state</li>
+    <li>Sweat, fever, cold, exhaustion, hunger, intoxication</li>
+    <li>Costume breakdown and unlayering</li>
+    <li>HMUA marks. Cuts, bruises, rope marks, mud, blood, ash, powder</li>
+    <li>Sound and voice states</li>
+    <li>Who is withholding information</li>
+    <li>Who is losing power</li>
+    <li>Who is gaining power</li>
+    <li>When the land is with a character, and when it is against them</li>
+    <li>When Antoinette is being seen, versus mis-seen</li>
+    <li>When Rochester is seeing, versus projecting</li>
+    <li>When the frame is lying to us</li>
+    <li>When the scene is operating as echo</li>
+  </ul>
+</section>
+
+<!-- 11 — THE FOUR ELEMENTS -->
+<section class="section">
+  <span class="section-num">§ 11</span>
+  <h2>The Four Elements <em>as continuity texture</em></h2>
+
+  <p>Water, fire, air, and earth run through this film operatively, not symbolically. They show up on the body, on the cloth, in the air around the body. The continuity of them is also their meaning.</p>
+
+  <div class="pull">Sweat. Ash. Mud. Salt. Breath.</div>
+
+  <p>A character who entered a scene wet should leave it carrying the trace of that wetness, materially and atmospherically. A character marked by ash from an earlier scene should not be cleaned up just because we are now indoors. The elements are continuity. The elements are also memory. Hold both at once.</p>
+
+  <div class="scriptline">
+    <span class="scene-tag">Scene 39 / linen washing, Christophine's work song</span>
+    Water on linen. Hands. Rhythm. The drumming of cloth on stone is also a rhythm of <em>knowledge</em>.
+  </div>
+</section>
+
+<!-- 12 — LANGUAGE AND DICTION -->
+<section class="section">
+  <span class="section-num">§ 12</span>
+  <h2>Language, Diction, and Silence</h2>
+
+  <p>Voice in this film is not only spoken dialogue. It is <strong>spoken voice</strong>, <strong>internal voice</strong>, <strong>the mind's voice</strong>, and the <strong>ancestor voice</strong>. It is also patois, received English, French Creole, and what slides between them.</p>
+
+  <p>Track when a character is speaking which register and what triggered the shift. Antoinette in patois with Tia or Christophine is a different Antoinette to Antoinette in English with Rochester. Rochester's English is at its most formal in the carriage, and at its most fragmented alone in MASTER OF NONE. Christophine's voice carries authority because it is unbothered by the language demanded of her. The Arawakan ancestor voice in Scene 87 opens the film's ancestral register entirely, and comes from a place outside any of the named characters. Hold all of these as continuity.</p>
+
+  <p>Silence too. Track where a character's silence is <em>active</em> rather than empty. There are scenes where what is not said does more work than what is. Mark those. We will likely return to them.</p>
+</section>
+
+<!-- 13 — FLASHBACK AND TITLE CARDS -->
+<section class="section">
+  <span class="section-num">§ 13</span>
+  <h2>Flashback Cards <em>and</em> Title Cards</h2>
+
+  <p>The film uses (FLASHBACK) cards and other title cards as <strong>structural beats</strong>. They are scenes in their own right, not transitions inside other scenes. Mark them as such in your script. Hold the architecture of when we leave linear time and when we return. The cards are part of the film's grammar. They tell the audience how to read the next image.</p>
+
+  <div class="scriptline">
+    <span class="scene-tag">Scene 5 / inside Rochester's eyeline</span>
+    <em>(FLASHBACK)</em> Int. wedding ceremony. day<br><br>
+    A sea of smiling white faces. Dotted among and beyond them, black faces that do not smile, but stare directly at him with piercing eyes.
+  </div>
+</section>
+
+<!-- 14 — ON THE DAY -->
+<section class="section">
+  <span class="section-num">§ 14</span>
+  <h2>On the Day <em>— how to hold change</em></h2>
+
+  <p>When I want to change something, help me run it quickly through the structure. The questions I would like us to share between us:</p>
+
+  <ol class="questions">
+    <li>Does this change affect plot clarity?</li>
+    <li>Does it affect POV?</li>
+    <li>Does it affect what the audience knows at this point?</li>
+    <li>Does it affect a later echo?</li>
+    <li>Does it alter Antoinette's arc?</li>
+    <li>Does it alter Rochester's arc?</li>
+    <li>Does it weaken or strengthen the possession / freedom axis?</li>
+    <li>Does it damage continuity, or does it create a better cinematic truth?</li>
+    <li>Can we protect the story with a small adjustment elsewhere?</li>
+  </ol>
+
+  <p>I welcome your intelligence. I do not want passive note-taking only. I want you alive to the architecture and willing to speak. If you tell me a change costs something, I will hear you. If you tell me a change opens something, I will hear that too.</p>
+</section>
+
+<!-- 15 — KEY SCENES -->
+<section class="section">
+  <span class="section-num">§ 15</span>
+  <h2>Key Scenes <em>to be especially alive to</em></h2>
+
+  <p>These are scenes I want you carrying particularly close. Each will get its own conversation when we sit down together in prep. Not exhaustive — a starting map.</p>
+
+  <div class="scenes">
+    <div class="scene-row"><div class="num">Sc. 01</div><div class="desc"><em>Coulibri burning.</em> Origin fire.</div></div>
+    <div class="scene-row"><div class="num">Sc. 02</div><div class="desc"><em>Sargasso Sea.</em> Undertone of a thousand voices.</div></div>
+    <div class="scene-row"><div class="num">Sc. 04–06</div><div class="desc">Carriage. Rain. Antoinette's white dress in mud. Neckerchief transfer.</div></div>
+    <div class="scene-row"><div class="num">Sc. 13–19</div><div class="desc">Nature. Pool. Erotic openness. Rochester's brief softening.</div></div>
+    <div class="scene-row"><div class="num">Sc. 21</div><div class="desc">Rochester naked at the pool. Daniel emerges. Dub vibration.</div></div>
+    <div class="scene-row"><div class="num">Sc. 22</div><div class="desc">Rochester names Antoinette <em>"Bertha."</em> First soft possession.</div></div>
+    <div class="scene-row"><div class="num">Sc. 31–37</div><div class="desc">Rochester enters the forest. Becomes lost. Daniel's house. Thermal oversaturation.</div></div>
+    <div class="scene-row"><div class="num">Sc. 39</div><div class="desc">Water drumming. Women washing linen. Christophine's work song.</div></div>
+    <div class="scene-row"><div class="num">Sc. 41–42</div><div class="desc">Antoinette's truth-telling. POV shift into childhood.</div></div>
+    <div class="scene-row"><div class="num">Sc. 44–58</div><div class="desc">Childhood. Tia. Annette. Mason. Coulibri fire.</div></div>
+    <div class="scene-row"><div class="num">Sc. 61–64</div><div class="desc">Potion. Sea. Atlantians. Powder. Vomiting. Corpse-like sheet gesture.</div></div>
+    <div class="scene-row"><div class="num">Sc. 70–71</div><div class="desc">The fight. Antoinette's POV correction. Christophine holding Antoinette.</div></div>
+    <div class="scene-row"><div class="num">Sc. 76</div><div class="desc">Christophine underwater ritual scream.</div></div>
+    <div class="scene-row"><div class="num">Sc. 78</div><div class="desc">Rochester's dirt-mask. White skin / black mask inversion.</div></div>
+    <div class="scene-row"><div class="num">Sc. 79</div><div class="desc">Christophine lifts Antoinette's skirt. The thigh marks.</div></div>
+    <div class="scene-row"><div class="num">Sc. 80</div><div class="desc">Christophine and Rochester confrontation.</div></div>
+    <div class="scene-row"><div class="num">Sc. 81</div><div class="desc">Rochester laces himself into the corset.</div></div>
+    <div class="scene-row"><div class="num">Sc. 86</div><div class="desc"><em>MASTER OF NONE.</em> Multiple voices, twerk, corset, fragmentation, sideways freedom.</div></div>
+    <div class="scene-row"><div class="num">Sc. 87</div><div class="desc">Arawakan ancestor voice.</div></div>
+    <div class="scene-row"><div class="num">Sc. 90–98</div><div class="desc">England. Jane Eyre. The attic. Grace and Leah. Institutional containment.</div></div>
+    <div class="scene-row"><div class="num">Sc. 99–103</div><div class="desc">Attic transformation. Red tablecloth ignition. Fire sequence. Archive. Thermal disappearance. Antoinette's jump.</div></div>
+    <div class="scene-row"><div class="num">Sc. 104–105</div><div class="desc">Antoinette flies <em>home.</em> Clear Caribbean sea. Flamboyant tree.</div></div>
+  </div>
+</section>
+
+<!-- 16 — WHAT YOU DO NOT NEED TO DO -->
+<section class="section">
+  <span class="section-num">§ 16</span>
+  <h2>What You <em>Do Not</em> Need to Do</h2>
+
+  <p>You are not the police on this film. You are a creative partner.</p>
+
+  <p>You do not need to enforce the script as written when I am clearly inside a discovery. You do not need to fight for a continuity beat that the film has chosen to release. You do not need to apologise for a question. You do not need to soften a flag if a flag is what I need.</p>
+
+  <p>The long list of what you are tracking is for you, not for me. I do not need it recited. I need it <em>held</em>. When something inside it needs to come into the room, bring it. The rest can stay in the book.</p>
+</section>
+
+<!-- 17 — ARCHIVE KEEPER -->
+<section class="section">
+  <span class="section-num">§ 17</span>
+  <h2>Script Supervisor <em>as Archive Keeper</em></h2>
+
+  <p>Your marked script is a living document. By the time we wrap, it will hold a record of how this film actually came into being. The departures and the protections. The moments that moved beyond the page. The moments that returned to the page exactly as written. Continuity records, on-set notes, marginalia, the small marks no one but you and I will read.</p>
+
+  <p>That work is not only administrative. It is one of the places where the making of the film is preserved. I would like us to think of your annotated script, by the end of the shoot, as something that may live alongside the film as part of its archive. Treat it that way from day one if you can. Not preciously. Just with the awareness that what you write down is also <em>what we will have</em>.</p>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <p>This document is yours. Mark it. Argue with it. Bring questions when we sit down together. I would rather we work through it than either of us assume we already know what the other is holding.</p>
+
+  <p><strong>Nothing in this film should ever feel completely fully resolved.</strong> Not the image, not the sound, not the cut, not the meaning. There is always another layer pressing through. Hold that as a tonal note. The film is alive. Help me keep it alive on the page.</p>
+
+  <p>Antoinette flies <em>home</em> at the end. Not abstract freedom. Not death. Home. The Caribbean sea at the close is clear, dazzling, no sargassum. And the orange-red moon she sees before she flies was already there in the hammock evening of Scene 17, when the sky burned red. The same chromatic register returned at the moment of freedom. The body remembers forward. Hold that quietly across the shoot.</p>
+
+  <p><em>Your precision gives me freedom.</em> That is what I am asking of you. That is what I am thanking you for in advance.</p>
+
+  <p>We will sit down soon and walk through every scene together. Until then, live in the script. By the time we meet, I would like you to know it like you grew up in it.</p>
+
+  <div class="signature">
+    With love and structure,
+    <span class="name">Jenn Nkiru</span>
+    Wednesday 20th May 2026
+  </div>
+</section>
+
+<!-- COMPANION DOCUMENT -->
+<aside class="companion">
+  <div class="box-label">Further Reading / Companion Document</div>
+  <p>If you would like to spend time inside the wider worldview I am building around this film — the visual, theoretical, archival, sonic, and mythic ground that sits beneath the script — Darol's research document is a good place to begin. It is broader than what you will need on the day, but it is the room from which much of my thinking is coming.</p>
+  <p><a href="https://gztwzwf97v-ui.github.io/wide-sargasso-sea_visualresearchbrief/" target="_blank" rel="noopener noreferrer">Wide Sargasso Sea — Visual Research Brief, with Darol Olu Kae</a></p>
+</aside>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Wide Sargasso Sea &nbsp;·&nbsp; BEDROCK / 04 &nbsp;·&nbsp; A Document for Thomas Moodie<br>
+  Director, Jenn Nkiru &nbsp;·&nbsp; Wednesday 20th May 2026 &nbsp;·&nbsp; <span class="right">For Your Hands Only</span>
+</footer>
+
+</main>
+
+</body>
+</html>
